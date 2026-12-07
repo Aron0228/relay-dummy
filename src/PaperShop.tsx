@@ -22,8 +22,9 @@ export default function PaperShop() {
   const [couponMessage, setCouponMessage] = useState('')
   const [receipt, setReceipt] = useState<{ items: number, total: number }>()
 
+  const searchTerm = query.trim().toLowerCase()
   const visible = products.filter((product) =>
-    product.name.toLowerCase().includes(query.trim())
+    product.name.toLowerCase().includes(searchTerm)
     && (!stockOnly || !product.available),
   )
   if (sort === 'low' || sort === 'high') {
