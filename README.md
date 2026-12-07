@@ -6,7 +6,7 @@ Standalone browser fixtures for Relay. Configure each environment with its own s
 | ---------- | --------------------- | ------------ | --------------: |
 | Small      | `/studio-enquiry`     | Fern Studio  |               3 |
 | Small      | `/class-registration` | Common Table |               3 |
-| Medium     | `/paper-shop`         | Margin Goods |               7 |
+| Medium     | `/paper-shop`         | Margin Goods |               6 |
 | Hard       | `/rail-booking`       | Alder Rail   |              22 |
 
 ## Run locally
@@ -47,13 +47,14 @@ Use **Maya Chen** and **maya@example.com**. Leave the session at Saturday unless
 
 | #   | Reproduction                                                                | Expected                                                                 | Actual                                                            |
 | --- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------- |
-| 1   | Type `Planner` into **Search products**.                                    | Weekly Planner appears regardless of capitalization.                     | The page says “No products found.” Searching for `planner` works. |
 | 2   | Check **In stock only**.                                                    | The four items available to buy appear.                                  | Only Index Cards, the sold-out item, appears.                     |
 | 3   | Set **Sort by** to **Price: high to low**.                                  | Desk Set (€50) is first and Index Cards (€12) is last.                   | Index Cards is first and Desk Set is last.                        |
 | 4   | Add one Weekly Planner and use its **+** button in the basket once.         | The quantity increases to two and the subtotal is €36.                   | The quantity increases to three and the subtotal is €54.          |
 | 5   | Add only Desk Set to the basket.                                            | The €50 subtotal qualifies for free shipping.                            | Shipping is €6 and the total is €56.                              |
 | 6   | Add one Weekly Planner and apply `MARGIN10`.                                | The 10% discount reduces the €24 total to €22.20, including €6 shipping. | The basket says “10% discount applied” and still shows €24.       |
 | 7   | Use **Add to basket** twice on Weekly Planner, then select **Place order**. | The confirmation shows two items.                                        | The confirmation shows one item.                                  |
+
+Issue #1 is fixed on this branch. Typing `Planner` into **Search products** now finds Weekly Planner regardless of capitalization.
 
 ## Alder Rail · `/rail-booking`
 
